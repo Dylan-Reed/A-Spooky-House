@@ -3,18 +3,100 @@
 
 #include <iostream>
 
+#include <string>
+
+#include "ConsoleUI.h"
+
+void displayTitleBanner();
+
 int main()
 {
-    std::cout << "Hello World!\n";
+
+	bool isAppRunning = true;
+
+	while (isAppRunning) {
+
+		ConsoleUI::clearScreen();
+
+		displayTitleBanner();
+
+		std::cout << " 1. New Run\n";
+
+		std::cout << " 2. Old Run\n";
+
+		std::cout << " 3. Turn and Run\n";
+
+		int menuChoice = ConsoleUI::getMenuChoice(1, 3);
+
+		switch (menuChoice) {
+
+		case 1:
+
+			std::cout << "\n[You step onto the creaking porch of doom... You find the door is locked... For now.]\n";
+
+			ConsoleUI::pauseForEnter();
+
+			break;
+
+		case 2:
+
+			std::cout << "\n[You check under the floorboards for signs of the past... You find nothing... yet]\n";
+
+			ConsoleUI::pauseForEnter();
+
+			break;
+
+		case 3:
+
+
+			std::cout << "\nYou wisely turn around and walk back down the mildly decrepit hill.\n";
+
+			isAppRunning = false;
+
+			break;
+
+		}
+
+	}
+
+	return 0;
+
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+void displayTitleBanner() {
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+	std::string houseArt = R"(
+                          (   )
+                         ( ) (
+                          ) _ )
+
+                           | |
+                      .---'---'---.
+                     /   /  |  \   \
+                    /___/___|___\___\
+
+                    |  [ ]  _  [ ]  |
+                    |      | |      |
+               _.-'-|______|_|______|-'-._
+            .-'     '---------------'     '-.
+          .'   _  .    _        _     .  _   '.
+        .'   (_)     (_)      (_)       (_)    '.
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+)";
+
+
+	std::string jaggedTitle = R"(
+     ___  ___   ___   ___   ___   ___ 
+
+    | __|/ __| / __| /   \ | _ \ | __|
+    | _| \__ \| (__  | - | |  _/ | _| 
+    |___||___/ \___| |_|_| |_|   |___|
+     '    '     '     '     '     '   
+       FROM A RUNDOWN HOUSE ON A MILDLY DECREPIT HILL
+    ===================================================
+)";
+
+
+	ConsoleUI::printFlickeringBanner(houseArt + jaggedTitle, 4);
+
+}
